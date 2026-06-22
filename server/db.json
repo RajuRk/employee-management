@@ -1,0 +1,134 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Raj",
+      "lastName": "Kumar",
+      "email": "admin@gmail.com",
+      "phone": "9876543210",
+      "password": "admin123",
+      "role": "Admin",
+      "avatar": "https://i.pravatar.cc/150?img=1",
+      "status": "Active",
+      "createdAt": "2026-06-20T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "firstName": "Anitha",
+      "lastName": "R",
+      "email": "hr@gmail.com",
+      "phone": "9876543211",
+      "password": "hr123",
+      "role": "HR",
+      "avatar": "https://i.pravatar.cc/150?img=2",
+      "status": "Active",
+      "createdAt": "2026-06-20T10:05:00Z"
+    },
+    {
+      "id": "3",
+      "firstName": "Karthik",
+      "lastName": "S",
+      "email": "employee@gmail.com",
+      "phone": "9876543212",
+      "password": "emp123",
+      "role": "Employee",
+      "avatar": "https://i.pravatar.cc/150?img=3",
+      "status": "Active",
+      "createdAt": "2026-06-20T10:10:00Z"
+    },
+    {
+      "firstName": "RAJU",
+      "lastName": "RK",
+      "email": "rajurk044@gmail.com",
+      "phone": "9788351283",
+      "avatar": "assest/avatar/avatar_09.jpg",
+      "password": "India@2026",
+      "confirmPassword": "India@2026",
+      "id": "ocY-krrFVaQ",
+      "createdAt": "2026-06-20T12:03:38.208Z"
+    },
+    {
+      "firstName": "Stella",
+      "lastName": "T",
+      "email": "stella@gmail.com",
+      "phone": "8787878564",
+      "password": "India@2026",
+      "avatar": "/assets/avatar/avatar_1781959386101.jpg",
+      "id": "u_1781959386113",
+      "createdAt": "2026-06-20T12:43:06.113Z"
+    }
+  ],
+  "employees": [
+    {
+      "employeeId": "Emp044",
+      "firstName": "RAJUdd",
+      "lastName": "RK",
+      "email": "rajurk044@gmail.com",
+      "phone": "9876543210",
+      "departmentId": 1,
+      "designation": "1",
+      "experience": 6,
+      "salary": 10000000,
+      "dateOfJoining": "2026-06-08",
+      "status": "Active",
+      "avatar": "/assets/avatar/avatar_1782131938908.jpg",
+      "id": 1
+    }
+  ],
+  "departments": [
+    {
+      "id": "1",
+      "name": "Engineering"
+    },
+    {
+      "id": "2",
+      "name": "Human Resources"
+    },
+    {
+      "id": "3",
+      "name": "Quality Assurance"
+    },
+    {
+      "id": "4",
+      "name": "Design"
+    }
+  ],
+  "roles": [
+    {
+      "id": "1",
+      "name": "Admin",
+      "permissions": [
+        "dashboard",
+        "employees",
+        "add_employee",
+        "edit_employee",
+        "delete_employee",
+        "reports"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "HR",
+      "permissions": [
+        "dashboard",
+        "employees",
+        "add_employee",
+        "edit_employee"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Employee",
+      "permissions": [
+        "dashboard"
+      ]
+    }
+  ],
+  "dashboard": {
+    "totalEmployees": 5,
+    "activeEmployees": 4,
+    "inactiveEmployees": 1,
+    "departments": 4
+  },
+  "$schema": "./node_modules/json-server/schema.json"
+}
