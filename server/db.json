@@ -58,23 +58,7 @@
       "createdAt": "2026-06-20T12:43:06.113Z"
     }
   ],
-  "employees": [
-    {
-      "employeeId": "Emp044",
-      "firstName": "RAJUdd",
-      "lastName": "RK",
-      "email": "rajurk044@gmail.com",
-      "phone": "9876543210",
-      "departmentId": 1,
-      "designation": "1",
-      "experience": 6,
-      "salary": 10000000,
-      "dateOfJoining": "2026-06-08",
-      "status": "Active",
-      "avatar": "/assets/avatar/avatar_1782131938908.jpg",
-      "id": 1
-    }
-  ],
+  "employees": [],
   "departments": [
     {
       "id": "1",

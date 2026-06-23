@@ -262,7 +262,9 @@ export const Employee = () => {
         if (response && response.id) {
           toast.success("Employee updated successfully");
           setEmployees((prev) =>
-            prev.map((emp) => (emp.id === editId ? response : emp)),
+            prev.map((emp) =>
+              String(emp.id) === String(editId) ? response : emp,
+            ),
           );
           setIsModalOpen(false);
           handleReset();
@@ -285,10 +287,11 @@ export const Employee = () => {
     }
   };
 
-  const handleEdit = async (id: string) => {
+  const handleEdit = async (id: string | number) => {
     try {
-      setEditId(id);
-      const response = await employeeServices.EmployeeGet(id);
+      const idStr = String(id);
+      setEditId(idStr);
+      const response = await employeeServices.EmployeeGet(idStr);
       if (response) {
         setFormData({
           employeeId: response.employeeId,
@@ -312,11 +315,17 @@ export const Employee = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string | number) => {
+    const idStr = String(id);
+    console.log("Deleting employee with ID:", idStr);
+    if (!idStr) {
+      toast.error("Employee ID is missing or invalid");
+      return;
+    }
     if (window.confirm("Are you sure you want to delete this employee?")) {
       try {
-        await employeeServices.EmployeeDelete(id);
-        setEmployees((prev) => prev.filter((emp) => emp.id !== id));
+        await employeeServices.EmployeeDelete(idStr);
+        setEmployees((prev) => prev.filter((emp) => String(emp.id) !== idStr));
         toast.success("Employee deleted successfully");
       } catch (error) {
         console.log(error);
@@ -487,7 +496,9 @@ export const Employee = () => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center text-gray-400">
-                    <span className="text-[10px] font-medium uppercase text-gray-400">No Image</span>
+                    <span className="text-[10px] font-medium uppercase text-gray-400">
+                      No Image
+                    </span>
                   </div>
                 )}
               </div>

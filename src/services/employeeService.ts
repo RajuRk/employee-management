@@ -52,6 +52,10 @@ export const employeeServices = {
   },
 
   async EmployeeDelete(id: string): Promise<void> {
-    await api.delete(`/employees/${id}`);
+    if (!id || id.trim() === "" || id === "undefined") {
+      throw new Error("Invalid Employee ID provided for deletion");
+    }
+    const response = await api.delete(`/employees/${id}`);
+    return response.data;
   },
 };

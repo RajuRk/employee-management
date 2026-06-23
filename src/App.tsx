@@ -6,6 +6,7 @@ import { AuthProvider } from "./context";
 import { ProtectedRoute, PublicRoute } from "./routes/ProtectedRoutes";
 import { Employee } from "./pages/Employees/EmployeeList";
 import { Layout } from "./components/layout/Layout";
+import { Notfound } from "./pages/Notfound";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<Dashboard />} />
               <Route path="/employees" element={<Employee />} />
+              <Route path="*" element={<Notfound />} />
             </Route>
           </Route>
         </Routes>
